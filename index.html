@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer 2026 – Bella Cash Cougarette</title>
+<style>
+:root { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a2e; min-height: 100vh; }
+
+.hdr {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  color: white; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.hdr-left h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; }
+.hdr-left .sub { font-size: 0.72rem; opacity: 0.55; margin-top: 1px; }
+.mnav { display: flex; align-items: center; gap: 8px; }
+.mnav button {
+  background: rgba(255,255,255,0.13); border: none; color: white;
+  width: 30px; height: 30px; border-radius: 7px; cursor: pointer;
+  font-size: 0.95rem; transition: background 0.15s; display: flex; align-items: center; justify-content: center;
+}
+.mnav button:hover { background: rgba(255,255,255,0.24); }
+.mnav button:disabled { opacity: 0.3; cursor: default; }
+.mnav .mlbl { font-size: 0.95rem; font-weight: 700; min-width: 150px; text-align: center; }
+
+.legend {
+  background: white; border-bottom: 1px solid #e2e8f0;
+  padding: 9px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.li { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: #64748b; user-select: none; }
+.lc { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+.main { padding: 14px 16px; }
+
+.notice {
+  border-radius: 8px; padding: 9px 12px; margin-bottom: 10px;
+  font-size: 0.78rem; display: flex; align-items: flex-start; gap: 7px; line-height: 1.45;
+}
+.notice.info    { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.notice.warn    { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.notice.travel  { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
+.notice .ni     { flex-shrink: 0; }
+
+.summary {
+  background: white; border-radius: 10px; margin-bottom: 12px;
+  display: flex; overflow: hidden; border: 1px solid #e2e8f0;
+}
+.si { flex: 1; padding: 9px 10px; text-align: center; border-right: 1px solid #e2e8f0; }
+.si:last-child { border-right: none; }
+.sn { font-size: 1.2rem; font-weight: 800; color: #0f172a; line-height: 1.1; }
+.sl { font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px; }
+
+.day-hdrs { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; margin-bottom: 3px; }
+.dh { text-align: center; font-size: 0.65rem; font-weight: 700; color: #94a3b8; padding: 3px 0; text-transform: uppercase; letter-spacing: 0.8px; }
+
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; }
+
+.cell {
+  background: white; border-radius: 7px;
+  min-height: 84px; padding: 5px 4px 4px;
+  position: relative; overflow: hidden; cursor: pointer;
+  border: 2px solid transparent; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cell:hover   { border-color: #6366f1; box-shadow: 0 2px 10px rgba(99,102,241,0.12); }
+.cell.empty   { background: transparent; cursor: default; border-color: transparent !important; box-shadow: none !important; }
+.cell.today   { border-color: #f97316 !important; }
+.cell.pday    { background: #fff7f7; }
+.cell.tday    { background: #f5f3ff; }
+.cell.wkopen  { background: #f0fdf4; }
+
+.dn { font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 3px; line-height: 1; }
+.cell.today .dn { color: #f97316; }
+.cell.has-ev .dn { color: #475569; }
+
+.chip {
+  display: block; font-size: 0.62rem; font-weight: 600;
+  padding: 2px 5px; border-radius: 3px; margin-bottom: 2px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  cursor: pointer; line-height: 1.5; transition: filter 0.1s;
+}
+.chip:hover { filter: brightness(0.88); }
+
+.pchip {
+  display: block; font-size: 0.58rem; font-weight: 500;
+  padding: 1px 5px; border-radius: 3px; margin-bottom: 2px;
+  opacity: 0.7; background: #fee2e2; color: #991b1b;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  cursor: pointer; line-height: 1.5;
+}
+.overflow { font-size: 0.6rem; color: #94a3b8; padding: 0 2px; }
+
+.add-dot {
+  position: absolute; bottom: 3px; right: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #6366f1; color: white; font-size: 11px; font-weight: bold;
+  display: none; align-items: center; justify-content: center; line-height: 1;
+}
+.cell:not(.empty):hover .add-dot { display: flex; }
+
+.c-drill     { background: #fce7f3; color: #9d174d; }
+.c-rehearsal { background: #fde68a; color: #78350f; }
+.c-travel    { background: #ede9fe; color: #5b21b6; }
+.c-synergy   { background: #d1fae5; color: #065f46; }
+.c-camp      { background: #fed7aa; color: #9a3412; }
+.c-vacation  { background: #bfdbfe; color: #1e40af; }
+.c-personal  { background: #fce7f3; color: #9d174d; }
+.c-paid      { background: #bbf7d0; color: #14532d; }
+.c-practice  { background: #fee2e2; color: #991b1b; }
+
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,23,42,0.55); z-index: 999;
+  align-items: center; justify-content: center; backdrop-filter: blur(2px);
+}
+.overlay.open { display: flex; }
+.modal {
+  background: white; border-radius: 14px; padding: 22px;
+  width: 430px; max-width: 94vw;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.22);
+  animation: su 0.18s ease;
+}
+@keyframes su { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.mtitle { font-size: 1rem; font-weight: 800; color: #0f172a; }
+.mdate  { font-size: 0.75rem; color: #64748b; margin: 2px 0 14px; }
+.fg { margin-bottom: 10px; }
+.fg label { display: block; font-size: 0.73rem; font-weight: 600; color: #475569; margin-bottom: 3px; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; padding: 7px 9px;
+  border: 1.5px solid #e2e8f0; border-radius: 7px;
+  font-size: 0.82rem; font-family: inherit; color: #1e293b; outline: none;
+  transition: border-color 0.15s;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: #6366f1; }
+.fg textarea { resize: vertical; min-height: 52px; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mactions { display: flex; gap: 7px; justify-content: flex-end; margin-top: 16px; align-items: center; }
+.del-wrap { margin-right: auto; }
+.btn { padding: 7px 16px; border-radius: 7px; border: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: opacity 0.15s, transform 0.1s; }
+.btn:hover { opacity: 0.87; }
+.btn:active { transform: scale(0.97); }
+.btn-p { background: #6366f1; color: white; }
+.btn-d { background: #ef4444; color: white; }
+.btn-g { background: #f1f5f9; color: #64748b; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-left">
+    <h1>☀️ Summer 2026</h1>
+    <div class="sub">Bella Cash · Cougarette Schedule</div>
+  </div>
+  <div class="mnav">
+    <button id="btnPrev" onclick="prevMonth()">&#8592;</button>
+    <span class="mlbl" id="mlbl"></span>
+    <button id="btnNext" onclick="nextMonth()">&#8594;</button>
+  </div>
+</div>
+
+<div class="legend">
+  <span class="li"><span class="lc c-drill"></span>Drill/Dance</span>
+  <span class="li"><span class="lc c-rehearsal"></span>Rehearsal</span>
+  <span class="li"><span class="lc c-travel"></span>Travel</span>
+  <span class="li"><span class="lc c-synergy"></span>Synergy</span>
+  <span class="li"><span class="lc c-camp"></span>Camp</span>
+  <span class="li"><span class="lc c-vacation"></span>Vacation</span>
+  <span class="li"><span class="lc c-paid"></span>Paid Gig 💰</span>
+  <span class="li"><span class="lc c-practice"></span>Practice</span>
+</div>
+
+<div class="main">
+  <div id="notices"></div>
+  <div class="summary" id="summary"></div>
+  <div class="day-hdrs">
+    <div class="dh">Sun</div><div class="dh">Mon</div><div class="dh">Tue</div>
+    <div class="dh">Wed</div><div class="dh">Thu</div><div class="dh">Fri</div>
+    <div class="dh">Sat</div>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+</div>
+
+<!-- Edit/Add Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mtitle" id="mtitle">Add Event</div>
+    <div class="mdate"  id="mdate"></div>
+    <div class="fg">
+      <label>Event Title *</label>
+      <input type="text" id="fTitle" placeholder="e.g. Synergy Rehearsal">
+    </div>
+    <div class="frow">
+      <div class="fg">
+        <label>Start Date *</label>
+        <input type="date" id="fStart">
+      </div>
+      <div class="fg">
+        <label>End Date</label>
+        <input type="date" id="fEnd">
+      </div>
+    </div>
+    <div class="fg">
+      <label>Time</label>
+      <input type="text" id="fTime" placeholder="e.g. 9am–1:30pm or All day">
+    </div>
+    <div class="fg">
+      <label>Category</label>
+      <select id="fCat">
+        <option value="drill">Drill / Dance</option>
+        <option value="rehearsal">Rehearsal</option>
+        <option value="travel">Travel</option>
+        <option value="synergy">Synergy</option>
+        <option value="camp">Cougarette Camp</option>
+        <option value="vacation">Vacation</option>
+        <option value="personal">Personal</option>
+        <option value="paid">Paid Gig</option>
+        <option value="practice">Practice</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>Notes / Pay</label>
+      <textarea id="fNotes" placeholder="Additional details, pay rate, location..."></textarea>
+    </div>
+    <div class="mactions">
+      <div class="del-wrap"><button class="btn btn-d" id="deleteBtn" style="display:none" onclick="deleteEvent()">Delete</button></div>
+      <button class="btn btn-g" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-p" onclick="saveEvent()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const START_MONTH = 4;
+const END_MONTH   = 7;
+let curYear  = 2026;
+let curMonth = 4;
+let editingId = null;
+let nextId = 200;
+
+let events = [
+  { id:1,  title:"Bountiful Drill \u2013 Timeout Dance",  startDate:"2026-05-07", endDate:"2026-05-07", time:"5:30\u20136:30pm",   category:"drill",     notes:"" },
+  { id:2,  title:"Help w/ Timeout Dance",                  startDate:"2026-05-09", endDate:"2026-05-09", time:"9:30\u201310:30am",  category:"drill",     notes:"" },
+  { id:3,  title:"St George Wedding",                      startDate:"2026-05-15", endDate:"2026-05-15", time:"All day",             category:"personal",  notes:"" },
+  { id:4,  title:"Japan Rehearsal",                        startDate:"2026-05-21", endDate:"2026-05-21", time:"8am\u201312pm",       category:"rehearsal", notes:"Before Japan trip" },
+  { id:5,  title:"Japan Rehearsal",                        startDate:"2026-05-22", endDate:"2026-05-22", time:"8am\u201310am",       category:"rehearsal", notes:"Day before departure" },
+  { id:6,  title:"\u2708\uFE0F Japan Trip",               startDate:"2026-05-23", endDate:"2026-06-06", time:"Depart May 23",       category:"travel",    notes:"Leave May 23, return June 6" },
+  { id:7,  title:"Synergy",                                startDate:"2026-06-08", endDate:"2026-06-09", time:"9am\u20131:30pm",    category:"synergy",   notes:"" },
+  { id:8,  title:"California Vacation",                    startDate:"2026-06-10", endDate:"2026-06-14", time:"All day",             category:"vacation",  notes:"" },
+  { id:9,  title:"Cougarette Camp",                        startDate:"2026-06-15", endDate:"2026-06-16", time:"All day",             category:"camp",      notes:"" },
+  { id:10, title:"Mini Cubs Camp",                         startDate:"2026-06-18", endDate:"2026-06-19", time:"All day",             category:"camp",      notes:"Mini Cubs Cougarette Camp" },
+  { id:11, title:"Synergy",                                startDate:"2026-06-23", endDate:"2026-06-23", time:"",                    category:"synergy",   notes:"" },
+  { id:12, title:"Synergy",                                startDate:"2026-07-13", endDate:"2026-07-14", time:"9am\u20131:30pm",    category:"synergy",   notes:"" },
+  { id:13, title:"Cougarette Camp",                        startDate:"2026-07-20", endDate:"2026-07-22", time:"All day",             category:"camp",      notes:"" },
+  { id:14, title:"Help Alba \u2013 3A School \uD83D\uDCB0", startDate:"2026-07-28", endDate:"2026-07-28", time:"",                  category:"paid",      notes:"Terminator & military routine. $600 total (28th & 30th)." },
+  { id:15, title:"Help Alba \u2013 3A School \uD83D\uDCB0", startDate:"2026-07-30", endDate:"2026-07-30", time:"",                  category:"paid",      notes:"Terminator & military routine. $600 total (28th & 30th)." },
+  { id:16, title:"Cougarette Practice (6hrs)",             startDate:"2026-08-01", endDate:"2026-08-31", time:"~6hrs/day",           category:"practice",  notes:"Mon\u2013Fri heavily booked. Saturdays may be open." },
+  { id:17, title:"Cougarette Camp (Int/Adv)",              startDate:"2026-08-03", endDate:"2026-08-08", time:"All day",             category:"camp",      notes:"Intermediate to Advanced level" },
+];
+
+function pd(s) { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function fd(y,m,d) { return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+
+function eventsForDate(ds) {
+  const d = pd(ds);
+  return events.filter(e => { const s=pd(e.startDate), en=pd(e.endDate); return d>=s && d<=en; });
+}
+
+function he(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+const NOTICES = {
+  4: [{ type:'travel',  icon:'\u2708\uFE0F', text:'Japan Trip departs <strong>May 23</strong> \u2014 returns June 6. Pre-trip rehearsals: May 21 (8am\u201312pm) &amp; May 22 (8am\u201310am).' }],
+  5: [{ type:'travel',  icon:'\u2708\uFE0F', text:'Returning from Japan on <strong>June 6</strong>. Back-to-back: Synergy Jun 8\u20139, California vacation Jun 10\u201314.' }],
+  6: [],
+  7: [{ type:'warn',    icon:'\u26A0\uFE0F', text:'<strong>August is heavily blocked</strong> \u2014 Cougarette practice ~6 hrs/day Mon\u2013Fri. <strong>Saturdays may be available</strong> for leads &amp; new appointments.' }],
+};
+
+function renderNotices() {
+  const ns = NOTICES[curMonth] || [];
+  document.getElementById('notices').innerHTML = ns.map(n =>
+    `<div class="notice ${n.type}"><span class="ni">${n.icon}</span><span>${n.text}</span></div>`
+  ).join('');
+}
+
+function renderSummary() {
+  const mStart = new Date(curYear, curMonth, 1);
+  const mEnd   = new Date(curYear, curMonth+1, 0);
+  const mev = events.filter(e => { const s=pd(e.startDate), en=pd(e.endDate); return s<=mEnd && en>=mStart; });
+  const camps  = mev.filter(e=>e.category==='camp').length;
+  const paid   = mev.filter(e=>e.category==='paid').length;
+  const travel = mev.filter(e=>e.category==='travel').length;
+  const total  = mev.filter(e=>e.category!=='practice').length;
+  document.getElementById('summary').innerHTML = `
+    <div class="si"><div class="sn">${total}</div><div class="sl">Events</div></div>
+    <div class="si"><div class="sn">${camps}</div><div class="sl">Camps</div></div>
+    <div class="si"><div class="sn">${paid}</div><div class="sl">Paid Gigs</div></div>
+    <div class="si"><div class="sn">${travel}</div><div class="sl">Travel</div></div>
+  `;
+}
+
+function renderCalendar() {
+  document.getElementById('mlbl').textContent = `${MONTHS[curMonth]} ${curYear}`;
+  document.getElementById('btnPrev').disabled = curMonth <= START_MONTH;
+  document.getElementById('btnNext').disabled = curMonth >= END_MONTH;
+  renderNotices();
+  renderSummary();
+
+  const firstDow    = new Date(curYear, curMonth, 1).getDay();
+  const daysInMonth = new Date(curYear, curMonth+1, 0).getDate();
+  const todayDate   = new Date();
+  let html = '';
+
+  for (let i=0; i<firstDow; i++) html += '<div class="cell empty"></div>';
+
+  for (let d=1; d<=daysInMonth; d++) {
+    const ds   = fd(curYear, curMonth, d);
+    const dow  = new Date(curYear, curMonth, d).getDay();
+    const isWk = dow===0 || dow===6;
+    const isToday = todayDate.getFullYear()===curYear && todayDate.getMonth()===curMonth && todayDate.getDate()===d;
+
+    const allEv   = eventsForDate(ds);
+    const pracEv  = allEv.find(e=>e.category==='practice');
+    const otherEv = allEv.filter(e=>e.category!=='practice');
+
+    let cls = 'cell';
+    if (allEv.length) cls += ' has-ev';
+    if (isToday)      cls += ' today';
+    if (pracEv && !isWk) cls += ' pday';
+    else if (pracEv && isWk) cls += ' wkopen';
+    else if (allEv.some(e=>e.category==='travel')) cls += ' tday';
+
+    const MAX = 3;
+    const shown    = otherEv.slice(0, MAX);
+    const overflow = otherEv.length > MAX ? otherEv.length - MAX : 0;
+
+    const chips = shown.map(e => {
+      const t = e.time ? ` \u00b7 ${e.time}` : '';
+      return `<span class="chip c-${e.category}" onclick="openEdit(${e.id},event)" title="${he(e.title)}${he(t)}">${he(e.title)}</span>`;
+    }).join('');
+
+    const pBadge = (pracEv && !isWk)
+      ? `<span class="pchip" onclick="openEdit(${pracEv.id},event)">\u23F1 6hr practice</span>`
+      : '';
+
+    const ovtag = overflow ? `<div class="overflow">+${overflow} more</div>` : '';
+
+    html += `
+      <div class="${cls}" onclick="openAdd('${ds}')">
+        <div class="dn">${d}</div>
+        ${chips}${pBadge}${ovtag}
+        <div class="add-dot">+</div>
+      </div>`;
+  }
+
+  document.getElementById('calGrid').innerHTML = html;
+}
+
+function prevMonth() { if (curMonth > START_MONTH) { curMonth--; renderCalendar(); } }
+function nextMonth() { if (curMonth < END_MONTH)   { curMonth++; renderCalendar(); } }
+
+function openAdd(ds) {
+  editingId = null;
+  document.getElementById('mtitle').textContent = 'Add Event';
+  const d = pd(ds);
+  document.getElementById('mdate').textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fStart').value = ds;
+  document.getElementById('fEnd').value   = ds;
+  document.getElementById('fTime').value  = '';
+  document.getElementById('fCat').value   = 'synergy';
+  document.getElementById('fNotes').value = '';
+  document.getElementById('deleteBtn').style.display = 'none';
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('fTitle').focus(), 80);
+}
+
+function openEdit(id, e) {
+  e.stopPropagation();
+  const ev = events.find(x=>x.id===id);
+  if (!ev) return;
+  editingId = id;
+  document.getElementById('mtitle').textContent = 'Edit Event';
+  const d = pd(ev.startDate);
+  document.getElementById('mdate').textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('fTitle').value = ev.title;
+  document.getElementById('fStart').value = ev.startDate;
+  document.getElementById('fEnd').value   = ev.endDate;
+  document.getElementById('fTime').value  = ev.time || '';
+  document.getElementById('fCat').value   = ev.category;
+  document.getElementById('fNotes').value = ev.notes || '';
+  document.getElementById('deleteBtn').style.display = 'inline-block';
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+
+function saveEvent() {
+  const title = document.getElementById('fTitle').value.trim();
+  if (!title) { document.getElementById('fTitle').focus(); document.getElementById('fTitle').style.borderColor='#ef4444'; return; }
+  document.getElementById('fTitle').style.borderColor='';
+  const startVal = document.getElementById('fStart').value;
+  const endVal   = document.getElementById('fEnd').value || startVal;
+  const ev = {
+    id:        editingId || nextId++,
+    title,
+    startDate: startVal,
+    endDate:   endVal < startVal ? startVal : endVal,
+    time:      document.getElementById('fTime').value.trim(),
+    category:  document.getElementById('fCat').value,
+    notes:     document.getElementById('fNotes').value.trim(),
+  };
+  if (editingId) { const i=events.findIndex(x=>x.id===editingId); if (i!==-1) events[i]=ev; }
+  else           { events.push(ev); }
+  closeModal();
+  renderCalendar();
+}
+
+function deleteEvent() {
+  if (!editingId) return;
+  if (confirm('Delete this event?')) {
+    events = events.filter(x=>x.id!==editingId);
+    closeModal();
+    renderCalendar();
+  }
+}
+
+document.getElementById('overlay').addEventListener('click', function(e) {
+  if (e.target===this) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+renderCalendar();
+</script>
+</body>
+</html>
