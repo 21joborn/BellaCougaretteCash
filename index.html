@@ -9,6 +9,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a2e; min-height: 100vh; }
 
+/* ── Header ── */
 .hdr {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
   color: white; padding: 14px 20px;
@@ -26,6 +27,61 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .mnav button:disabled { opacity: 0.3; cursor: default; }
 .mnav .mlbl { font-size: 0.95rem; font-weight: 700; min-width: 150px; text-align: center; }
 
+/* ── Goal Bar ── */
+.goal-wrap {
+  background: linear-gradient(135deg, #052e16 0%, #14532d 100%);
+  padding: 14px 20px 16px; border-bottom: 2px solid #166534;
+}
+.goal-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 8px;
+}
+.goal-lbl { color: #bbf7d0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+.goal-numbers { display: flex; align-items: baseline; gap: 4px; }
+.goal-earned { color: #4ade80; font-size: 1.3rem; font-weight: 900; line-height: 1; }
+.goal-of { color: rgba(255,255,255,0.35); font-size: 0.78rem; font-weight: 600; }
+.goal-target { color: rgba(255,255,255,0.55); font-size: 0.85rem; font-weight: 700; }
+
+.goal-track {
+  background: rgba(0,0,0,0.35); border-radius: 30px; height: 34px;
+  overflow: hidden; position: relative;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+}
+.goal-fill {
+  height: 100%; border-radius: 30px; min-width: 0;
+  background: linear-gradient(90deg, #15803d 0%, #16a34a 40%, #22c55e 70%, #4ade80 100%);
+  transition: width 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+  overflow: hidden; position: relative;
+  box-shadow: 0 0 12px rgba(74,222,128,0.4);
+}
+.bill-scroll {
+  position: absolute; top: 0; left: 0; height: 100%;
+  display: flex; align-items: center; gap: 3px; padding: 0 6px;
+  font-size: 1.05rem; white-space: nowrap;
+  animation: scrollbills 10s linear infinite;
+  /* duplicate content so loop is seamless */
+}
+@keyframes scrollbills {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.goal-overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.goal-pct-lbl {
+  font-size: 0.78rem; font-weight: 900; color: white;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6); letter-spacing: 0.5px;
+}
+.goal-complete-lbl {
+  font-size: 0.8rem; font-weight: 900; color: white;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4); letter-spacing: 0.5px;
+  animation: goalPulse 1s ease-in-out infinite alternate;
+}
+@keyframes goalPulse { from { opacity: 0.85; transform: scale(1); } to { opacity: 1; transform: scale(1.02); } }
+
+/* ── Legend ── */
 .legend {
   background: white; border-bottom: 1px solid #e2e8f0;
   padding: 9px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
@@ -33,8 +89,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .li { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: #64748b; user-select: none; }
 .lc { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
 
+/* ── Main ── */
 .main { padding: 14px 16px; }
 
+/* ── Notices ── */
 .notice {
   border-radius: 8px; padding: 9px 12px; margin-bottom: 10px;
   font-size: 0.78rem; display: flex; align-items: flex-start; gap: 7px; line-height: 1.45;
@@ -44,6 +102,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .notice.travel  { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
 .notice .ni     { flex-shrink: 0; }
 
+/* ── Summary ── */
 .summary {
   background: white; border-radius: 10px; margin-bottom: 12px;
   display: flex; overflow: hidden; border: 1px solid #e2e8f0;
@@ -53,6 +112,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .sn { font-size: 1.2rem; font-weight: 800; color: #0f172a; line-height: 1.1; }
 .sl { font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px; }
 
+/* ── Calendar grid ── */
 .day-hdrs { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; margin-bottom: 3px; }
 .dh { text-align: center; font-size: 0.65rem; font-weight: 700; color: #94a3b8; padding: 3px 0; text-transform: uppercase; letter-spacing: 0.8px; }
 
@@ -82,6 +142,17 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   cursor: pointer; line-height: 1.5; transition: filter 0.1s;
 }
 .chip:hover { filter: brightness(0.88); }
+.chip[draggable="true"] { cursor: grab; }
+.chip[draggable="true"]:active { cursor: grabbing; }
+.chip.is-dragging { opacity: 0.35; }
+
+/* Drop target highlight */
+.cell.drag-over {
+  border-color: #22c55e !important;
+  background: #f0fdf4 !important;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.25) !important;
+}
+.cell.drag-over .dn { color: #16a34a !important; }
 
 .pchip {
   display: block; font-size: 0.58rem; font-weight: 500;
@@ -89,6 +160,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   opacity: 0.7; background: #fee2e2; color: #991b1b;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   cursor: pointer; line-height: 1.5;
+}
+.chip .amt-badge {
+  display: inline-block; margin-left: 3px;
+  font-size: 0.58rem; font-weight: 700;
+  background: rgba(0,0,0,0.12); border-radius: 2px;
+  padding: 0 3px; vertical-align: middle;
 }
 .overflow { font-size: 0.6rem; color: #94a3b8; padding: 0 2px; }
 
@@ -100,6 +177,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 }
 .cell:not(.empty):hover .add-dot { display: flex; }
 
+/* ── Category colours ── */
 .c-drill     { background: #fce7f3; color: #9d174d; }
 .c-rehearsal { background: #fde68a; color: #78350f; }
 .c-travel    { background: #ede9fe; color: #5b21b6; }
@@ -110,6 +188,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .c-paid      { background: #bbf7d0; color: #14532d; }
 .c-practice  { background: #fee2e2; color: #991b1b; }
 
+/* ── Modal ── */
 .overlay {
   display: none; position: fixed; inset: 0;
   background: rgba(15,23,42,0.55); z-index: 999;
@@ -136,6 +215,27 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: #6366f1; }
 .fg textarea { resize: vertical; min-height: 52px; }
 .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.earnings-field {
+  background: #f0fdf4; border: 1.5px solid #bbf7d0;
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;
+}
+.earnings-field label { display: block; font-size: 0.73rem; font-weight: 700; color: #15803d; margin-bottom: 4px; }
+.earnings-input-wrap { position: relative; }
+.earnings-input-wrap .dollar-sign {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  font-size: 0.85rem; font-weight: 700; color: #15803d; pointer-events: none;
+}
+.earnings-input-wrap input {
+  width: 100%; padding: 7px 9px 7px 24px;
+  border: 1.5px solid #86efac; border-radius: 7px;
+  font-size: 0.9rem; font-weight: 700; color: #14532d;
+  font-family: inherit; outline: none; background: white;
+  transition: border-color 0.15s;
+}
+.earnings-input-wrap input:focus { border-color: #22c55e; }
+.earnings-hint { font-size: 0.68rem; color: #16a34a; margin-top: 4px; }
+
 .mactions { display: flex; gap: 7px; justify-content: flex-end; margin-top: 16px; align-items: center; }
 .del-wrap { margin-right: auto; }
 .btn { padding: 7px 16px; border-radius: 7px; border: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: opacity 0.15s, transform 0.1s; }
@@ -148,10 +248,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 </head>
 <body>
 
+<!-- Header -->
 <div class="hdr">
   <div class="hdr-left">
-    <h1>☀️ Summer 2026</h1>
-    <div class="sub">Bella Cash · Cougarette Schedule</div>
+    <h1>&#9728;&#65039; Summer 2026</h1>
+    <div class="sub">Bella Cash &middot; Cougarette Schedule</div>
   </div>
   <div class="mnav">
     <button id="btnPrev" onclick="prevMonth()">&#8592;</button>
@@ -160,6 +261,29 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   </div>
 </div>
 
+<!-- $10k Goal Bar -->
+<div class="goal-wrap">
+  <div class="goal-top">
+    <span class="goal-lbl">&#128181; Summer Earnings Goal</span>
+    <div class="goal-numbers">
+      <span class="goal-earned" id="goalEarned">$0</span>
+      <span class="goal-of">&nbsp;/&nbsp;</span>
+      <span class="goal-target">$10,000</span>
+    </div>
+  </div>
+  <div class="goal-track">
+    <div class="goal-fill" id="goalFill" style="width:0%">
+      <div class="bill-scroll" id="billScroll">
+        &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181; &#128181;
+      </div>
+    </div>
+    <div class="goal-overlay">
+      <span class="goal-pct-lbl" id="goalPctLbl"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Legend -->
 <div class="legend">
   <span class="li"><span class="lc c-drill"></span>Drill/Dance</span>
   <span class="li"><span class="lc c-rehearsal"></span>Rehearsal</span>
@@ -167,10 +291,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   <span class="li"><span class="lc c-synergy"></span>Synergy</span>
   <span class="li"><span class="lc c-camp"></span>Camp</span>
   <span class="li"><span class="lc c-vacation"></span>Vacation</span>
-  <span class="li"><span class="lc c-paid"></span>Paid Gig 💰</span>
+  <span class="li"><span class="lc c-paid"></span>Paid Gig &#128176;</span>
   <span class="li"><span class="lc c-practice"></span>Practice</span>
 </div>
 
+<!-- Main calendar area -->
 <div class="main">
   <div id="notices"></div>
   <div class="summary" id="summary"></div>
@@ -182,7 +307,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
   <div class="cal-grid" id="calGrid"></div>
 </div>
 
-<!-- Edit/Add Modal -->
+<!-- Add / Edit Modal -->
 <div class="overlay" id="overlay">
   <div class="modal" onclick="event.stopPropagation()">
     <div class="mtitle" id="mtitle">Add Event</div>
@@ -203,11 +328,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
     </div>
     <div class="fg">
       <label>Time</label>
-      <input type="text" id="fTime" placeholder="e.g. 9am–1:30pm or All day">
+      <input type="text" id="fTime" placeholder="e.g. 9am&ndash;1:30pm or All day">
     </div>
     <div class="fg">
       <label>Category</label>
-      <select id="fCat">
+      <select id="fCat" onchange="onCatChange()">
         <option value="drill">Drill / Dance</option>
         <option value="rehearsal">Rehearsal</option>
         <option value="travel">Travel</option>
@@ -219,9 +344,20 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
         <option value="practice">Practice</option>
       </select>
     </div>
+
+    <!-- Earnings field — shown only for paid / synergy / camp -->
+    <div class="earnings-field" id="earningsWrap" style="display:none">
+      <label>&#128176; Expected Earnings</label>
+      <div class="earnings-input-wrap">
+        <span class="dollar-sign">$</span>
+        <input type="number" id="fAmount" placeholder="0" min="0" step="1">
+      </div>
+      <div class="earnings-hint" id="earningsHint">This amount will count toward your $10,000 summer goal.</div>
+    </div>
+
     <div class="fg">
-      <label>Notes / Pay</label>
-      <textarea id="fNotes" placeholder="Additional details, pay rate, location..."></textarea>
+      <label>Notes</label>
+      <textarea id="fNotes" placeholder="Additional details, location, contacts..."></textarea>
     </div>
     <div class="mactions">
       <div class="del-wrap"><button class="btn btn-d" id="deleteBtn" style="display:none" onclick="deleteEvent()">Delete</button></div>
@@ -233,50 +369,79 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; b
 
 <script>
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PAID_CATS = ['paid','synergy','camp'];
+const GOAL = 10000;
 const START_MONTH = 4;
 const END_MONTH   = 7;
-let curYear  = 2026;
-let curMonth = 4;
+let curYear   = 2026;
+let curMonth  = 4;
 let editingId = null;
-let nextId = 200;
+let nextId    = 200;
 
 let events = [
-  { id:1,  title:"Bountiful Drill \u2013 Timeout Dance",  startDate:"2026-05-07", endDate:"2026-05-07", time:"5:30\u20136:30pm",   category:"drill",     notes:"" },
-  { id:2,  title:"Help w/ Timeout Dance",                  startDate:"2026-05-09", endDate:"2026-05-09", time:"9:30\u201310:30am",  category:"drill",     notes:"" },
-  { id:3,  title:"St George Wedding",                      startDate:"2026-05-15", endDate:"2026-05-15", time:"All day",             category:"personal",  notes:"" },
-  { id:4,  title:"Japan Rehearsal",                        startDate:"2026-05-21", endDate:"2026-05-21", time:"8am\u201312pm",       category:"rehearsal", notes:"Before Japan trip" },
-  { id:5,  title:"Japan Rehearsal",                        startDate:"2026-05-22", endDate:"2026-05-22", time:"8am\u201310am",       category:"rehearsal", notes:"Day before departure" },
-  { id:6,  title:"\u2708\uFE0F Japan Trip",               startDate:"2026-05-23", endDate:"2026-06-06", time:"Depart May 23",       category:"travel",    notes:"Leave May 23, return June 6" },
-  { id:7,  title:"Synergy",                                startDate:"2026-06-08", endDate:"2026-06-09", time:"9am\u20131:30pm",    category:"synergy",   notes:"" },
-  { id:8,  title:"California Vacation",                    startDate:"2026-06-10", endDate:"2026-06-14", time:"All day",             category:"vacation",  notes:"" },
-  { id:9,  title:"Cougarette Camp",                        startDate:"2026-06-15", endDate:"2026-06-16", time:"All day",             category:"camp",      notes:"" },
-  { id:10, title:"Mini Cubs Camp",                         startDate:"2026-06-18", endDate:"2026-06-19", time:"All day",             category:"camp",      notes:"Mini Cubs Cougarette Camp" },
-  { id:11, title:"Synergy",                                startDate:"2026-06-23", endDate:"2026-06-23", time:"",                    category:"synergy",   notes:"" },
-  { id:12, title:"Synergy",                                startDate:"2026-07-13", endDate:"2026-07-14", time:"9am\u20131:30pm",    category:"synergy",   notes:"" },
-  { id:13, title:"Cougarette Camp",                        startDate:"2026-07-20", endDate:"2026-07-22", time:"All day",             category:"camp",      notes:"" },
-  { id:14, title:"Help Alba \u2013 3A School \uD83D\uDCB0", startDate:"2026-07-28", endDate:"2026-07-28", time:"",                  category:"paid",      notes:"Terminator & military routine. $600 total (28th & 30th)." },
-  { id:15, title:"Help Alba \u2013 3A School \uD83D\uDCB0", startDate:"2026-07-30", endDate:"2026-07-30", time:"",                  category:"paid",      notes:"Terminator & military routine. $600 total (28th & 30th)." },
-  { id:16, title:"Cougarette Practice (6hrs)",             startDate:"2026-08-01", endDate:"2026-08-31", time:"~6hrs/day",           category:"practice",  notes:"Mon\u2013Fri heavily booked. Saturdays may be open." },
-  { id:17, title:"Cougarette Camp (Int/Adv)",              startDate:"2026-08-03", endDate:"2026-08-08", time:"All day",             category:"camp",      notes:"Intermediate to Advanced level" },
+  { id:1,  title:"Bountiful Drill \u2013 Timeout Dance",     startDate:"2026-05-07", endDate:"2026-05-07", time:"5:30\u20136:30pm",  category:"drill",     notes:"",                                                     amount:0   },
+  { id:2,  title:"Help w/ Timeout Dance",                     startDate:"2026-05-09", endDate:"2026-05-09", time:"9:30\u201310:30am", category:"drill",     notes:"",                                                     amount:0   },
+  { id:3,  title:"St George Wedding",                         startDate:"2026-05-15", endDate:"2026-05-15", time:"All day",            category:"personal",  notes:"",                                                     amount:0   },
+  { id:4,  title:"Japan Rehearsal",                           startDate:"2026-05-21", endDate:"2026-05-21", time:"8am\u201312pm",      category:"rehearsal", notes:"Before Japan trip",                                    amount:0   },
+  { id:5,  title:"Japan Rehearsal",                           startDate:"2026-05-22", endDate:"2026-05-22", time:"8am\u201310am",      category:"rehearsal", notes:"Day before departure",                                 amount:0   },
+  { id:6,  title:"\u2708\uFE0F Japan Trip",                  startDate:"2026-05-23", endDate:"2026-06-06", time:"Depart May 23",      category:"travel",    notes:"Leave May 23, return June 6",                         amount:0   },
+  { id:7,  title:"Synergy",                                   startDate:"2026-06-08", endDate:"2026-06-09", time:"9am\u20131:30pm",   category:"synergy",   notes:"",                                                     amount:0   },
+  { id:8,  title:"California Vacation",                       startDate:"2026-06-10", endDate:"2026-06-14", time:"All day",            category:"vacation",  notes:"",                                                     amount:0   },
+  { id:9,  title:"Cougarette Camp",                           startDate:"2026-06-15", endDate:"2026-06-16", time:"All day",            category:"camp",      notes:"",                                                     amount:0   },
+  { id:10, title:"Mini Cubs Camp",                            startDate:"2026-06-18", endDate:"2026-06-19", time:"All day",            category:"camp",      notes:"Mini Cubs Cougarette Camp",                           amount:0   },
+  { id:11, title:"Synergy",                                   startDate:"2026-06-23", endDate:"2026-06-23", time:"",                   category:"synergy",   notes:"",                                                     amount:0   },
+  { id:12, title:"Synergy",                                   startDate:"2026-07-13", endDate:"2026-07-14", time:"9am\u20131:30pm",   category:"synergy",   notes:"",                                                     amount:0   },
+  { id:13, title:"Cougarette Camp",                           startDate:"2026-07-20", endDate:"2026-07-22", time:"All day",            category:"camp",      notes:"",                                                     amount:0   },
+  { id:14, title:"Help Alba \u2013 3A School",                startDate:"2026-07-28", endDate:"2026-07-28", time:"",                   category:"paid",      notes:"Terminator & military routine. $600 total for both days.", amount:300 },
+  { id:15, title:"Help Alba \u2013 3A School",                startDate:"2026-07-30", endDate:"2026-07-30", time:"",                   category:"paid",      notes:"Terminator & military routine. $600 total for both days.", amount:300 },
+  { id:16, title:"Cougarette Practice (6hrs)",                startDate:"2026-08-01", endDate:"2026-08-31", time:"~6hrs/day",          category:"practice",  notes:"Mon\u2013Fri heavily booked. Saturdays may be open.",  amount:0   },
+  { id:17, title:"Cougarette Camp (Int/Adv)",                 startDate:"2026-08-03", endDate:"2026-08-08", time:"All day",            category:"camp",      notes:"Intermediate to Advanced level",                       amount:0   },
 ];
 
+/* ── Helpers ── */
 function pd(s) { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
 function fd(y,m,d) { return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+function he(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtMoney(n) { return '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:0}); }
 
 function eventsForDate(ds) {
   const d = pd(ds);
   return events.filter(e => { const s=pd(e.startDate), en=pd(e.endDate); return d>=s && d<=en; });
 }
 
-function he(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* ── Goal Bar ── */
+function renderGoalBar() {
+  const earned = events
+    .filter(e => PAID_CATS.includes(e.category) && e.amount > 0)
+    .reduce((sum, e) => sum + (parseFloat(e.amount) || 0), 0);
+
+  const pct = Math.min(100, (earned / GOAL) * 100);
+
+  document.getElementById('goalEarned').textContent = fmtMoney(earned);
+
+  const fill    = document.getElementById('goalFill');
+  const pctLbl  = document.getElementById('goalPctLbl');
+  const bills   = document.getElementById('billScroll');
+
+  fill.style.width = pct + '%';
+
+  if (pct >= 100) {
+    pctLbl.className = 'goal-complete-lbl';
+    pctLbl.textContent = '\uD83C\uDF89 GOAL REACHED! $10,000 \uD83D\uDCB5';
+    bills.style.display = 'none';
+  } else {
+    pctLbl.className = 'goal-pct-lbl';
+    pctLbl.textContent = pct > 2 ? pct.toFixed(0) + '%' : '';
+    bills.style.display = pct > 6 ? '' : 'none';
+  }
 }
 
+/* ── Notices per month ── */
 const NOTICES = {
-  4: [{ type:'travel',  icon:'\u2708\uFE0F', text:'Japan Trip departs <strong>May 23</strong> \u2014 returns June 6. Pre-trip rehearsals: May 21 (8am\u201312pm) &amp; May 22 (8am\u201310am).' }],
-  5: [{ type:'travel',  icon:'\u2708\uFE0F', text:'Returning from Japan on <strong>June 6</strong>. Back-to-back: Synergy Jun 8\u20139, California vacation Jun 10\u201314.' }],
+  4: [{ type:'travel', icon:'\u2708\uFE0F', text:'Japan Trip departs <strong>May 23</strong> \u2014 returns June 6. Pre-trip rehearsals: May 21 (8am\u201312pm) &amp; May 22 (8am\u201310am).' }],
+  5: [{ type:'travel', icon:'\u2708\uFE0F', text:'Returning from Japan on <strong>June 6</strong>. Back-to-back: Synergy Jun 8\u20139, California vacation Jun 10\u201314.' }],
   6: [],
-  7: [{ type:'warn',    icon:'\u26A0\uFE0F', text:'<strong>August is heavily blocked</strong> \u2014 Cougarette practice ~6 hrs/day Mon\u2013Fri. <strong>Saturdays may be available</strong> for leads &amp; new appointments.' }],
+  7: [{ type:'warn',   icon:'\u26A0\uFE0F', text:'<strong>August is heavily blocked</strong> \u2014 Cougarette practice ~6 hrs/day Mon\u2013Fri. <strong>Saturdays may be available</strong> for leads &amp; new appointments.' }],
 };
 
 function renderNotices() {
@@ -289,25 +454,28 @@ function renderNotices() {
 function renderSummary() {
   const mStart = new Date(curYear, curMonth, 1);
   const mEnd   = new Date(curYear, curMonth+1, 0);
-  const mev = events.filter(e => { const s=pd(e.startDate), en=pd(e.endDate); return s<=mEnd && en>=mStart; });
+  const mev    = events.filter(e => { const s=pd(e.startDate), en=pd(e.endDate); return s<=mEnd && en>=mStart; });
   const camps  = mev.filter(e=>e.category==='camp').length;
   const paid   = mev.filter(e=>e.category==='paid').length;
   const travel = mev.filter(e=>e.category==='travel').length;
   const total  = mev.filter(e=>e.category!=='practice').length;
+  const mEarned = mev.filter(e=>PAID_CATS.includes(e.category)&&e.amount>0).reduce((s,e)=>s+(parseFloat(e.amount)||0),0);
   document.getElementById('summary').innerHTML = `
     <div class="si"><div class="sn">${total}</div><div class="sl">Events</div></div>
     <div class="si"><div class="sn">${camps}</div><div class="sl">Camps</div></div>
     <div class="si"><div class="sn">${paid}</div><div class="sl">Paid Gigs</div></div>
-    <div class="si"><div class="sn">${travel}</div><div class="sl">Travel</div></div>
+    <div class="si"><div class="sn" style="color:#16a34a">${mEarned>0?fmtMoney(mEarned):'&mdash;'}</div><div class="sl">This Month</div></div>
   `;
 }
 
+/* ── Render Calendar ── */
 function renderCalendar() {
   document.getElementById('mlbl').textContent = `${MONTHS[curMonth]} ${curYear}`;
   document.getElementById('btnPrev').disabled = curMonth <= START_MONTH;
   document.getElementById('btnNext').disabled = curMonth >= END_MONTH;
   renderNotices();
   renderSummary();
+  renderGoalBar();
 
   const firstDow    = new Date(curYear, curMonth, 1).getDay();
   const daysInMonth = new Date(curYear, curMonth+1, 0).getDate();
@@ -333,23 +501,31 @@ function renderCalendar() {
     else if (pracEv && isWk) cls += ' wkopen';
     else if (allEv.some(e=>e.category==='travel')) cls += ' tday';
 
-    const MAX = 3;
-    const shown    = otherEv.slice(0, MAX);
+    const MAX     = 3;
+    const shown   = otherEv.slice(0, MAX);
     const overflow = otherEv.length > MAX ? otherEv.length - MAX : 0;
 
     const chips = shown.map(e => {
       const t = e.time ? ` \u00b7 ${e.time}` : '';
-      return `<span class="chip c-${e.category}" onclick="openEdit(${e.id},event)" title="${he(e.title)}${he(t)}">${he(e.title)}</span>`;
+      const amtBadge = (PAID_CATS.includes(e.category) && e.amount > 0)
+        ? `<span class="amt-badge">${fmtMoney(e.amount)}</span>` : '';
+      return `<span class="chip c-${e.category}" draggable="true"
+        ondragstart="dragStart(${e.id},event)"
+        ondragend="dragEnd(event)"
+        onclick="openEdit(${e.id},event)"
+        title="${he(e.title)}${he(t)}">${he(e.title)}${amtBadge}</span>`;
     }).join('');
 
     const pBadge = (pracEv && !isWk)
-      ? `<span class="pchip" onclick="openEdit(${pracEv.id},event)">\u23F1 6hr practice</span>`
-      : '';
-
+      ? `<span class="pchip" onclick="openEdit(${pracEv.id},event)">\u23F1 6hr practice</span>` : '';
     const ovtag = overflow ? `<div class="overflow">+${overflow} more</div>` : '';
 
     html += `
-      <div class="${cls}" onclick="openAdd('${ds}')">
+      <div class="${cls}" onclick="openAdd('${ds}')"
+           ondragover="dragOver(event)"
+           ondragenter="dragEnter(event)"
+           ondragleave="dragLeave(event)"
+           ondrop="dropOn('${ds}',event)">
         <div class="dn">${d}</div>
         ${chips}${pBadge}${ovtag}
         <div class="add-dot">+</div>
@@ -362,18 +538,35 @@ function renderCalendar() {
 function prevMonth() { if (curMonth > START_MONTH) { curMonth--; renderCalendar(); } }
 function nextMonth() { if (curMonth < END_MONTH)   { curMonth++; renderCalendar(); } }
 
+/* ── Category change handler ── */
+function onCatChange() {
+  const cat  = document.getElementById('fCat').value;
+  const wrap = document.getElementById('earningsWrap');
+  const hint = document.getElementById('earningsHint');
+  if (PAID_CATS.includes(cat)) {
+    wrap.style.display = '';
+    const labels = { paid:'This amount counts toward your $10,000 summer goal.', synergy:'Synergy pay counts toward your $10,000 summer goal.', camp:'Camp pay counts toward your $10,000 summer goal.' };
+    hint.textContent = labels[cat] || 'This amount counts toward your $10,000 summer goal.';
+  } else {
+    wrap.style.display = 'none';
+  }
+}
+
+/* ── Modal open / close ── */
 function openAdd(ds) {
   editingId = null;
   document.getElementById('mtitle').textContent = 'Add Event';
   const d = pd(ds);
   document.getElementById('mdate').textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-  document.getElementById('fTitle').value = '';
-  document.getElementById('fStart').value = ds;
-  document.getElementById('fEnd').value   = ds;
-  document.getElementById('fTime').value  = '';
-  document.getElementById('fCat').value   = 'synergy';
-  document.getElementById('fNotes').value = '';
+  document.getElementById('fTitle').value  = '';
+  document.getElementById('fStart').value  = ds;
+  document.getElementById('fEnd').value    = ds;
+  document.getElementById('fTime').value   = '';
+  document.getElementById('fCat').value    = 'synergy';
+  document.getElementById('fAmount').value = '';
+  document.getElementById('fNotes').value  = '';
   document.getElementById('deleteBtn').style.display = 'none';
+  onCatChange();
   document.getElementById('overlay').classList.add('open');
   setTimeout(()=>document.getElementById('fTitle').focus(), 80);
 }
@@ -386,13 +579,15 @@ function openEdit(id, e) {
   document.getElementById('mtitle').textContent = 'Edit Event';
   const d = pd(ev.startDate);
   document.getElementById('mdate').textContent = d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-  document.getElementById('fTitle').value = ev.title;
-  document.getElementById('fStart').value = ev.startDate;
-  document.getElementById('fEnd').value   = ev.endDate;
-  document.getElementById('fTime').value  = ev.time || '';
-  document.getElementById('fCat').value   = ev.category;
-  document.getElementById('fNotes').value = ev.notes || '';
+  document.getElementById('fTitle').value  = ev.title;
+  document.getElementById('fStart').value  = ev.startDate;
+  document.getElementById('fEnd').value    = ev.endDate;
+  document.getElementById('fTime').value   = ev.time || '';
+  document.getElementById('fCat').value    = ev.category;
+  document.getElementById('fAmount').value = ev.amount > 0 ? ev.amount : '';
+  document.getElementById('fNotes').value  = ev.notes || '';
   document.getElementById('deleteBtn').style.display = 'inline-block';
+  onCatChange();
   document.getElementById('overlay').classList.add('open');
 }
 
@@ -400,18 +595,27 @@ function closeModal() { document.getElementById('overlay').classList.remove('ope
 
 function saveEvent() {
   const title = document.getElementById('fTitle').value.trim();
-  if (!title) { document.getElementById('fTitle').focus(); document.getElementById('fTitle').style.borderColor='#ef4444'; return; }
-  document.getElementById('fTitle').style.borderColor='';
-  const startVal = document.getElementById('fStart').value;
-  const endVal   = document.getElementById('fEnd').value || startVal;
+  if (!title) {
+    document.getElementById('fTitle').focus();
+    document.getElementById('fTitle').style.borderColor = '#ef4444';
+    return;
+  }
+  document.getElementById('fTitle').style.borderColor = '';
+  const startVal  = document.getElementById('fStart').value;
+  const endVal    = document.getElementById('fEnd').value || startVal;
+  const cat       = document.getElementById('fCat').value;
+  const amountRaw = document.getElementById('fAmount').value;
+  const amount    = PAID_CATS.includes(cat) ? (parseFloat(amountRaw) || 0) : 0;
+
   const ev = {
     id:        editingId || nextId++,
     title,
     startDate: startVal,
     endDate:   endVal < startVal ? startVal : endVal,
     time:      document.getElementById('fTime').value.trim(),
-    category:  document.getElementById('fCat').value,
+    category:  cat,
     notes:     document.getElementById('fNotes').value.trim(),
+    amount,
   };
   if (editingId) { const i=events.findIndex(x=>x.id===editingId); if (i!==-1) events[i]=ev; }
   else           { events.push(ev); }
@@ -432,6 +636,74 @@ document.getElementById('overlay').addEventListener('click', function(e) {
   if (e.target===this) closeModal();
 });
 document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+/* ── Drag & Drop ── */
+let draggedId   = null;
+let draggedChip = null;
+
+function dragStart(id, e) {
+  draggedId   = id;
+  draggedChip = e.target;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', String(id));
+  // Slight delay so the ghost image renders before we fade the chip
+  setTimeout(() => { if (draggedChip) draggedChip.classList.add('is-dragging'); }, 0);
+}
+
+function dragEnd(e) {
+  if (draggedChip) draggedChip.classList.remove('is-dragging');
+  draggedChip = null;
+  draggedId   = null;
+  // Clean up any stray drag-over highlights
+  document.querySelectorAll('.cell.drag-over').forEach(c => c.classList.remove('drag-over'));
+}
+
+function dragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+}
+
+function dragEnter(e) {
+  e.preventDefault();
+  const cell = e.currentTarget;
+  if (!cell.classList.contains('empty')) cell.classList.add('drag-over');
+}
+
+function dragLeave(e) {
+  // Only clear highlight when truly leaving the cell (not entering a child element)
+  if (!e.currentTarget.contains(e.relatedTarget)) {
+    e.currentTarget.classList.remove('drag-over');
+  }
+}
+
+function dropOn(newDateStr, e) {
+  e.preventDefault();
+  const cell = e.currentTarget;
+  cell.classList.remove('drag-over');
+
+  const id = draggedId || parseInt(e.dataTransfer.getData('text/plain'), 10);
+  if (!id) return;
+
+  const ev = events.find(x => x.id === id);
+  if (!ev) return;
+
+  const origStart  = pd(ev.startDate);
+  const origEnd    = pd(ev.endDate);
+  const dropTarget = pd(newDateStr);
+
+  const diffMs   = dropTarget - origStart;
+  const diffDays = Math.round(diffMs / 86400000);
+  if (diffDays === 0) return; // Dropped on same date — no change
+
+  // Shift both start and end by the same number of days
+  const newEnd = new Date(origEnd.getTime() + diffMs);
+  ev.startDate = newDateStr;
+  ev.endDate   = fd(newEnd.getFullYear(), newEnd.getMonth(), newEnd.getDate());
+
+  draggedId   = null;
+  draggedChip = null;
+  renderCalendar();
+}
 
 renderCalendar();
 </script>
